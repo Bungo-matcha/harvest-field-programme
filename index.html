@@ -7,218 +7,344 @@
 <meta name="description" content="2026年5月10日(日)。大分・杵築の茶畑で農作業を体験し、生産者の声を聞く一日。Kitsuki Tea Growers × Bungo Matcha × APU." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
+    /* matcha palette — full range */
     --cream:#F4EFE3;
+    --cream-warm:#F8F2E4;
     --cream-dark:#EAE3D1;
-    --matcha:#3F5236;
-    --matcha-deep:#2A3724;
-    --matcha-light:#7E8E5E;
+    --washi:#F0E9D6;
+    --matcha-50:#D8DDC0;
+    --matcha-100:#B8C29A;
+    --matcha-300:#7E8E5E;
+    --matcha-500:#5A6E47;
+    --matcha-600:#3F5236;
+    --matcha-800:#2A3724;
+    --matcha-900:#1B2516;
+    --moss:#4D5C3A;
+    --gold:#C2A878;
+    --gold-deep:#9C8757;
+    --clay:#9C5A3F;
     --sumi:#1F1D17;
     --muted:#8A8270;
     --line:rgba(31,29,23,.14);
+    --line-strong:rgba(31,29,23,.28);
   }
   *,*::before,*::after{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--cream);color:var(--sumi);-webkit-font-smoothing:antialiased}
   body{
     font-family:"Shippori Mincho B1","Cormorant Garamond",serif;
     font-weight:400;line-height:1.7;font-size:16px;
+    /* washi paper noise overlay */
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.32  0 0 0 0 0.27  0 0 0 0 0.18  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-attachment:fixed;
   }
-  ::selection{background:var(--matcha);color:var(--cream)}
+  ::selection{background:var(--matcha-600);color:var(--cream)}
   a{color:inherit}
   img{max-width:100%;display:block}
 
   /* Lang toggle */
   .lang-toggle{
     position:fixed;top:24px;right:24px;z-index:50;
-    display:flex;gap:0;border:1px solid var(--matcha);border-radius:999px;
-    background:rgba(244,239,227,.85);backdrop-filter:blur(8px);
+    display:flex;gap:0;border:1px solid var(--matcha-600);border-radius:999px;
+    background:rgba(244,239,227,.92);backdrop-filter:blur(10px);
     font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;
+    box-shadow:0 4px 16px rgba(31,37,22,.08);
   }
   .lang-toggle button{
-    background:none;border:none;cursor:pointer;padding:7px 16px;color:var(--matcha);
+    background:none;border:none;cursor:pointer;padding:8px 18px;color:var(--matcha-600);
     font-family:inherit;font-size:inherit;letter-spacing:inherit;border-radius:999px;
+    transition:all .25s ease;
   }
-  .lang-toggle button.active{background:var(--matcha);color:var(--cream)}
+  .lang-toggle button.active{background:var(--matcha-600);color:var(--cream)}
 
   body[data-lang="ja"] .en{display:none}
   body[data-lang="en"] .ja{display:none}
   body[data-lang="en"]{font-family:"Cormorant Garamond","Shippori Mincho B1",serif}
 
-  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
-  section{padding:96px 0;border-bottom:1px solid var(--line)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  section{padding:120px 0;border-bottom:1px solid var(--line);position:relative}
   section:last-of-type{border-bottom:none}
 
-  /* Hero */
+  /* HERO */
   .hero{
     min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;
-    padding:48px 32px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;
-    background:
-      radial-gradient(ellipse at 80% 15%, rgba(126,142,94,.18), transparent 55%),
-      radial-gradient(ellipse at 10% 90%, rgba(63,82,54,.12), transparent 55%),
-      var(--cream);
+    padding:48px 32px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;color:var(--cream);
   }
-  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--matcha)}
-  .hero-top .mark{font-weight:500}
-  .hero-center{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:980px}
-  .partners{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--matcha-light);letter-spacing:.18em;margin-bottom:24px}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      linear-gradient(180deg,rgba(27,37,22,.55) 0%,rgba(27,37,22,.35) 35%,rgba(42,55,36,.75) 100%),
+      url("img/hero.png") center/cover no-repeat,
+      radial-gradient(ellipse at 80% 20%,#5A6E47 0%,#2A3724 60%,#1B2516 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode:overlay;
+  }
+  .hero > *{position:relative;z-index:2}
+
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--matcha-50)}
+  .hero-top .mark{font-weight:500;color:var(--cream)}
+
+  .hero-center{flex:1;display:flex;align-items:center;gap:32px;max-width:1100px;width:100%;margin:48px 0}
+  .hero-vertical{
+    writing-mode:vertical-rl;text-orientation:mixed;
+    font-family:"Shippori Mincho B1",serif;font-weight:500;
+    font-size:14px;letter-spacing:.5em;color:var(--matcha-100);opacity:.7;
+    border-right:1px solid var(--matcha-300);padding-right:18px;
+    align-self:stretch;display:flex;align-items:center;flex-shrink:0;
+  }
+  .hero-content{flex:1}
+  .partners{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--matcha-100);letter-spacing:.18em;margin-bottom:28px;display:flex;align-items:center;gap:16px}
+  .partners::before,.partners::after{content:"";flex:0 0 32px;height:1px;background:var(--matcha-300)}
+  .partners::after{flex:0 0 80px}
   .hero h1{
-    font-weight:500;margin:0;line-height:1.1;letter-spacing:-.005em;
-    font-size:clamp(34px,5.6vw,72px);color:var(--matcha-deep);
+    font-weight:500;margin:0;line-height:1.05;letter-spacing:-.01em;
+    font-size:clamp(40px,6.4vw,84px);color:var(--cream);
   }
   .hero h1 .sub{
     display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;
-    color:var(--matcha);font-size:clamp(18px,2.2vw,28px);letter-spacing:.05em;margin-top:20px;line-height:1.4;
+    color:var(--matcha-50);font-size:clamp(20px,2.4vw,32px);letter-spacing:.05em;margin-top:24px;line-height:1.4;
   }
   .hero-tagline{
-    margin-top:36px;font-size:clamp(17px,1.7vw,22px);color:var(--matcha);max-width:640px;line-height:1.7;
+    margin-top:40px;font-size:clamp(17px,1.7vw,22px);color:var(--cream);max-width:680px;line-height:1.7;opacity:.95;
   }
-  .hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--matcha)}
-  .hero-bottom .meta{display:flex;gap:48px;flex-wrap:wrap}
-  .hero-bottom .meta div span{display:block;color:var(--muted);font-size:11px;margin-bottom:4px;letter-spacing:.25em}
-  .hero-bottom .scroll{font-style:italic;text-transform:none;letter-spacing:.1em}
+
   .ig-pill{
-    display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:10px 20px;
-    border:1px solid var(--matcha);border-radius:999px;text-decoration:none;color:var(--matcha);
-    font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.18em;
-    transition:all .25s ease;
+    display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:11px 22px;
+    border:1px solid var(--matcha-100);border-radius:999px;text-decoration:none;color:var(--cream);
+    font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.2em;
+    transition:all .25s ease;backdrop-filter:blur(4px);background:rgba(31,37,22,.18);
   }
-  .ig-pill:hover{background:var(--matcha);color:var(--cream)}
+  .ig-pill:hover{background:var(--cream);color:var(--matcha-800);border-color:var(--cream)}
   .ig-pill svg{width:16px;height:16px}
 
-  .ig-cta{
-    margin:32px 0 8px;padding:24px 28px;background:var(--cream-dark);border-left:2px solid var(--matcha);
-    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
-  }
-  .ig-cta .ig-text{font-size:15px;color:var(--sumi)}
-  .ig-cta .ig-text strong{color:var(--matcha-deep);font-weight:500}
-  .ig-cta a.ig-btn{
-    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;
-    background:var(--matcha);color:var(--cream);text-decoration:none;border-radius:999px;
-    font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.25em;text-transform:uppercase;
-    transition:all .25s ease;flex-shrink:0;
-  }
-  a.ig-btn:hover{background:var(--matcha-deep);transform:translateY(-1px)}
-  a.ig-btn svg{width:16px;height:16px}
+  .hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--matcha-50)}
+  .hero-bottom .meta{display:flex;gap:56px;flex-wrap:wrap}
+  .hero-bottom .meta div span{display:block;color:var(--matcha-100);font-size:11px;margin-bottom:6px;letter-spacing:.3em;opacity:.8}
+  .hero-bottom .meta div{color:var(--cream)}
+  .hero-bottom .scroll{font-style:italic;text-transform:none;letter-spacing:.1em;color:var(--matcha-100)}
 
+  /* SECTION HEADS */
   .eyebrow{
-    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;letter-spacing:.3em;
-    text-transform:uppercase;color:var(--matcha-light);margin:0 0 16px
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;letter-spacing:.35em;
+    text-transform:uppercase;color:var(--matcha-300);margin:0 0 20px;display:flex;align-items:center;gap:14px;
   }
+  .eyebrow::before{content:"";display:inline-block;width:36px;height:1px;background:var(--matcha-300)}
   h2{
-    font-weight:500;margin:0 0 32px;letter-spacing:-.005em;
-    font-size:clamp(28px,4vw,44px);color:var(--matcha-deep);line-height:1.2;
+    font-weight:500;margin:0 0 40px;letter-spacing:-.005em;
+    font-size:clamp(30px,4.2vw,48px);color:var(--matcha-800);line-height:1.2;
   }
-  h2 .alt{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;color:var(--matcha-light);font-size:.55em;letter-spacing:.08em;margin-top:8px}
+  h2 .alt{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;color:var(--matcha-300);font-size:.5em;letter-spacing:.08em;margin-top:10px}
 
-  .intro-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+  /* leaf decoration */
+  .leaf-deco{position:absolute;color:var(--matcha-100);opacity:.18;pointer-events:none;z-index:0}
+  .leaf-deco svg{width:100%;height:100%}
+
+  /* ABOUT */
+  #about{background:var(--cream-warm)}
+  .intro-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:72px;align-items:center;position:relative;z-index:1}
   .intro-grid p{margin:0 0 18px;font-size:17px;color:var(--sumi)}
   .intro-grid p:last-child{margin-bottom:0}
-  .intro-grid em{color:var(--matcha);font-style:italic}
+  .intro-grid em{color:var(--matcha-600);font-style:italic;font-weight:500}
+  .intro-grid .lead{font-size:21px;line-height:1.7;color:var(--matcha-800);font-weight:500;margin-bottom:24px}
+  body[data-lang="en"] .intro-grid .lead{font-style:italic}
 
-  .detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
-  .detail{background:var(--cream);padding:32px 28px}
-  .detail .label{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--matcha-light);margin-bottom:12px}
-  .detail .value{font-size:18px;color:var(--matcha-deep);line-height:1.4}
-  .detail .value small{display:block;color:var(--muted);font-size:13px;margin-top:6px;font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.05em}
+  .img-frame{
+    position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;
+    background:linear-gradient(135deg,var(--matcha-300),var(--matcha-600) 60%,var(--matcha-800));
+    box-shadow:0 24px 48px -16px rgba(31,37,22,.28),inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .img-frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .img-frame::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 30% 20%,rgba(216,221,192,.12),transparent 60%);
+    pointer-events:none;
+  }
+  .img-frame.placeholder::before{
+    content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:var(--matcha-50);font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.3em;
+    text-transform:uppercase;font-size:13px;opacity:.5;text-align:center;padding:24px;
+  }
+  .img-frame.placeholder img{opacity:0}
+  .img-frame.placeholder:has(img[src]:not([src=""])) img{opacity:1}
 
-  .notes{margin-top:32px;padding:24px 28px;background:var(--cream-dark);border-left:2px solid var(--matcha);font-size:14px;line-height:1.8;color:var(--sumi)}
+  /* DETAILS */
+  .detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--matcha-600);border:1px solid var(--matcha-600);margin-top:32px;border-radius:2px;overflow:hidden;box-shadow:0 12px 32px -16px rgba(31,37,22,.18)}
+  .detail{background:var(--cream-warm);padding:36px 28px;position:relative;transition:background .3s ease}
+  .detail:hover{background:var(--cream)}
+  .detail .label{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--matcha-300);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  .detail .label::before{content:"";width:18px;height:1px;background:var(--matcha-300)}
+  .detail .value{font-size:18px;color:var(--matcha-800);line-height:1.45;font-weight:500}
+  .detail .value small{display:block;color:var(--muted);font-size:13px;margin-top:8px;font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.05em;font-weight:400}
+
+  .notes{margin-top:40px;padding:28px 32px;background:var(--washi);border-left:3px solid var(--matcha-600);font-size:14px;line-height:1.8;color:var(--sumi);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
   .notes p{margin:0 0 6px}
   .notes p:last-child{margin-bottom:0}
 
-  /* Schedule */
-  .schedule{margin-top:24px}
-  .row{display:grid;grid-template-columns:160px 1fr;gap:32px;padding:22px 0;border-top:1px solid var(--line)}
-  .row:last-child{border-bottom:1px solid var(--line)}
-  .row .time{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--matcha);letter-spacing:.05em}
-  .row .item h3{margin:0 0 6px;font-size:18px;font-weight:500;color:var(--matcha-deep)}
-  .row .item p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+  /* SCHEDULE */
+  #schedule{background:var(--cream-warm);position:relative}
+  .schedule{margin-top:32px;position:relative}
+  .schedule::before{
+    content:"";position:absolute;left:80px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--matcha-300) 8%,var(--matcha-300) 92%,transparent);
+  }
+  .row{display:grid;grid-template-columns:160px 1fr;gap:48px;padding:28px 0;position:relative}
+  .row::before{
+    content:"";position:absolute;left:75px;top:38px;width:11px;height:11px;border-radius:50%;
+    background:var(--matcha-600);box-shadow:0 0 0 4px var(--cream-warm),0 0 0 5px var(--matcha-300);
+  }
+  .row .time{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--matcha-600);letter-spacing:.05em;font-weight:500;padding-top:4px}
+  .row .item{padding-left:16px}
+  .row .item h3{margin:0 0 8px;font-size:19px;font-weight:500;color:var(--matcha-800);letter-spacing:-.01em}
+  .row .item p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
 
-  /* Voices */
-  .voices{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:24px}
-  .voice{padding:32px;background:var(--cream-dark);border-radius:2px;position:relative}
+  /* VOICES */
+  .voices{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+  .voice{
+    padding:40px;background:var(--washi);border-radius:2px;position:relative;overflow:hidden;
+    box-shadow:0 8px 24px -12px rgba(31,37,22,.12),inset 0 1px 0 rgba(255,255,255,.5);
+    border:1px solid rgba(31,29,23,.06);
+  }
   .voice::before{
-    content:"\201C";position:absolute;top:8px;left:18px;font-family:"Cormorant Garamond",serif;
-    font-size:64px;color:var(--matcha-light);line-height:1;opacity:.5;
+    content:"\201C";position:absolute;top:8px;left:24px;font-family:"Cormorant Garamond",serif;
+    font-size:88px;color:var(--matcha-300);line-height:1;opacity:.35;font-weight:500;
   }
-  .voice p{margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--sumi);font-style:italic}
-  .voice .who{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;letter-spacing:.15em;color:var(--matcha)}
+  .voice p{margin:0 0 20px;font-size:16px;line-height:1.85;color:var(--sumi);font-style:italic;position:relative}
+  .voice .who{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;letter-spacing:.2em;color:var(--matcha-600);text-transform:uppercase}
 
-  /* Gift */
-  .gift{display:flex;align-items:center;gap:48px;margin-top:24px;padding:40px;background:var(--cream-dark);border-radius:2px}
-  .gift-icon{
-    flex-shrink:0;width:140px;height:140px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#9DAC7A,#3F5236);
+  /* GIFT */
+  #gift{background:var(--matcha-800);color:var(--cream)}
+  #gift::before{
+    content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");pointer-events:none;
+  }
+  #gift .eyebrow{color:var(--matcha-100)}
+  #gift .eyebrow::before{background:var(--matcha-100)}
+  #gift h2{color:var(--cream)}
+  .gift{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:center;margin-top:32px;position:relative;z-index:1}
+  .gift-visual{
+    aspect-ratio:1/1;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#9DAC7A 0%,#5A6E47 45%,#3F5236 75%,#2A3724 100%);
     display:flex;align-items:center;justify-content:center;color:var(--cream);
-    font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.15em;font-size:14px;text-align:center;line-height:1.4;
-    box-shadow:inset -8px -8px 16px rgba(0,0,0,.18),0 4px 24px rgba(63,82,54,.18);
+    font-family:"Cormorant Garamond",serif;letter-spacing:.18em;font-size:13px;text-align:center;line-height:1.5;
+    box-shadow:inset -16px -16px 32px rgba(0,0,0,.32),inset 16px 16px 32px rgba(216,221,192,.08),0 24px 64px -16px rgba(0,0,0,.5);
+    position:relative;overflow:hidden;
   }
-  .gift-text h3{margin:0 0 8px;font-size:22px;font-weight:500;color:var(--matcha-deep)}
-  .gift-text p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+  .gift-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;mix-blend-mode:multiply;opacity:.85}
+  .gift-visual .label{position:relative;z-index:1;font-style:italic;color:var(--matcha-50)}
+  .gift-visual .label strong{display:block;font-family:"Shippori Mincho B1",serif;font-style:normal;font-size:24px;letter-spacing:.05em;margin-top:8px;color:var(--cream);font-weight:500}
+  .gift-text h3{margin:0 0 16px;font-size:28px;font-weight:500;color:var(--cream);line-height:1.3;letter-spacing:-.005em}
+  .gift-text p{margin:0;color:var(--matcha-50);font-size:16px;line-height:1.8;opacity:.9}
 
-  /* Form */
-  .form-intro{max-width:680px;margin-bottom:48px}
-  form{display:grid;gap:28px}
-  .field{display:flex;flex-direction:column;gap:8px}
-  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  /* FORM */
+  #apply{background:var(--cream-warm)}
+  .form-intro{max-width:720px;margin-bottom:56px}
+  .form-intro p{font-size:17px;color:var(--sumi)}
+  form{display:grid;gap:32px;max-width:920px}
+  .field{display:flex;flex-direction:column;gap:10px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:32px}
   label{
     font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;
-    letter-spacing:.2em;text-transform:uppercase;color:var(--matcha);
+    letter-spacing:.22em;text-transform:uppercase;color:var(--matcha-600);font-weight:500;
   }
-  label .req{color:#9C5A3F;margin-left:4px;font-style:normal}
+  label .req{color:var(--clay);margin-left:4px;font-style:normal}
   input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
-    width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
-    padding:10px 0;font-family:inherit;font-size:16px;color:var(--sumi);transition:border-color .25s ease;
+    width:100%;background:transparent;border:none;border-bottom:1px solid var(--line-strong);
+    padding:12px 0;font-family:inherit;font-size:16px;color:var(--sumi);transition:border-color .25s ease;
   }
-  textarea{min-height:96px;resize:vertical;line-height:1.6}
-  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--matcha)}
-  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--matcha) 50%),linear-gradient(135deg,var(--matcha) 50%,transparent 50%);background-position:calc(100% - 14px) 18px,calc(100% - 8px) 18px;background-size:6px 6px;background-repeat:no-repeat;padding-right:28px}
+  textarea{min-height:108px;resize:vertical;line-height:1.6}
+  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--matcha-600)}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--matcha-600) 50%),linear-gradient(135deg,var(--matcha-600) 50%,transparent 50%);background-position:calc(100% - 14px) 20px,calc(100% - 8px) 20px;background-size:6px 6px;background-repeat:no-repeat;padding-right:28px}
 
-  .options{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .options{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
   .options label{
-    display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);
+    display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--line-strong);
     border-radius:999px;cursor:pointer;font-family:"Shippori Mincho B1",serif;font-style:normal;
     font-size:14px;letter-spacing:0;text-transform:none;color:var(--sumi);transition:all .2s ease;
+    background:rgba(255,255,255,.4);
   }
   body[data-lang="en"] .options label{font-family:"Cormorant Garamond",serif}
   .options input{position:absolute;opacity:0;pointer-events:none}
-  .options label:has(input:checked){background:var(--matcha);color:var(--cream);border-color:var(--matcha)}
-  .options label:hover{border-color:var(--matcha)}
+  .options label:has(input:checked){background:var(--matcha-600);color:var(--cream);border-color:var(--matcha-600);box-shadow:0 4px 12px -4px rgba(63,82,54,.4)}
+  .options label:hover{border-color:var(--matcha-600)}
+
+  .ig-cta{
+    margin:24px 0 8px;padding:28px 32px;background:var(--washi);border-left:3px solid var(--matcha-600);
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-radius:2px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .ig-cta .ig-text{font-size:15px;color:var(--sumi);line-height:1.7}
+  .ig-cta .ig-text strong{color:var(--matcha-800);font-weight:600}
+  .ig-cta a.ig-btn{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 28px;
+    background:var(--matcha-600);color:var(--cream);text-decoration:none;border-radius:999px;
+    font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.28em;text-transform:uppercase;
+    transition:all .25s ease;flex-shrink:0;box-shadow:0 8px 20px -8px rgba(63,82,54,.5);
+  }
+  a.ig-btn:hover{background:var(--matcha-800);transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(63,82,54,.6)}
+  a.ig-btn svg{width:16px;height:16px}
 
   .submit{
-    margin-top:16px;justify-self:start;
-    background:var(--matcha);color:var(--cream);border:none;
-    padding:18px 44px;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.3em;
+    margin-top:24px;justify-self:start;
+    background:var(--matcha-600);color:var(--cream);border:none;
+    padding:20px 56px;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.3em;
     text-transform:uppercase;cursor:pointer;border-radius:999px;transition:all .25s ease;
+    box-shadow:0 12px 32px -12px rgba(63,82,54,.5);font-weight:500;
   }
-  .submit:hover{background:var(--matcha-deep);transform:translateY(-1px)}
+  .submit:hover{background:var(--matcha-800);transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(63,82,54,.6)}
 
-  .helper{font-size:13px;color:var(--muted);font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.05em;margin-top:4px}
+  .helper{font-size:13px;color:var(--muted);font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.05em;margin-top:6px}
 
-  /* Footer */
-  footer{padding:64px 32px 48px;background:var(--matcha-deep);color:var(--cream)}
-  footer .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px}
-  footer h4{margin:0 0 16px;font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.25em;text-transform:uppercase;font-size:12px;opacity:.7;font-weight:400}
-  footer p{margin:0 0 8px;font-size:14px;opacity:.9;line-height:1.7}
-  footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(244,239,227,.3);padding-bottom:1px}
+  /* HANKO seal */
+  .hanko{
+    position:absolute;width:88px;height:88px;border-radius:50%;
+    background:var(--clay);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:24px;
+    transform:rotate(-8deg);box-shadow:0 8px 20px -8px rgba(156,90,63,.4);
+    border:2px solid var(--clay);letter-spacing:.05em;line-height:1;
+  }
+  .hanko::before{
+    content:"";position:absolute;inset:6px;border:1px solid rgba(244,239,227,.45);border-radius:50%;
+  }
+
+  /* FOOTER */
+  footer{padding:80px 32px 56px;background:var(--matcha-900);color:var(--cream);position:relative;overflow:hidden}
+  footer::before{
+    content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");pointer-events:none;
+  }
+  footer .inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:64px;position:relative;z-index:1}
+  footer h4{margin:0 0 18px;font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--matcha-100);font-weight:400}
+  footer p{margin:0 0 8px;font-size:14px;opacity:.92;line-height:1.7}
+  footer p strong{color:var(--cream);font-weight:500;font-size:16px}
+  footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(244,239,227,.3);padding-bottom:1px;transition:border-color .2s}
   footer a:hover{border-bottom-color:var(--cream)}
-  footer .copy{margin-top:48px;padding-top:24px;border-top:1px solid rgba(244,239,227,.18);text-align:center;font-size:12px;opacity:.5;letter-spacing:.1em;font-family:"Cormorant Garamond",serif;font-style:italic}
+  footer .copy{margin-top:64px;padding-top:32px;border-top:1px solid rgba(244,239,227,.18);text-align:center;font-size:11px;opacity:.5;letter-spacing:.25em;font-family:"Cormorant Garamond",serif;font-style:italic;text-transform:uppercase;position:relative;z-index:1}
 
   /* Responsive */
-  @media (max-width:860px){
-    section{padding:64px 0}
-    .intro-grid{grid-template-columns:1fr;gap:24px}
+  @media (max-width:920px){
+    section{padding:80px 0}
+    .intro-grid,.gift{grid-template-columns:1fr;gap:32px}
+    .gift-visual{max-width:280px;margin:0 auto}
     .detail-grid{grid-template-columns:repeat(2,1fr)}
-    .field-row{grid-template-columns:1fr}
-    .row{grid-template-columns:1fr;gap:6px}
+    .field-row{grid-template-columns:1fr;gap:24px}
+    .schedule::before{left:14px}
+    .row{grid-template-columns:1fr;gap:8px;padding-left:32px}
+    .row::before{left:9px;top:32px}
     .row .time{font-size:16px}
+    .row .item{padding-left:0}
     .voices{grid-template-columns:1fr;gap:24px}
-    .gift{flex-direction:column;gap:24px;text-align:center;padding:32px 24px}
-    footer .inner{grid-template-columns:1fr;gap:32px}
+    .gift{padding:32px 0}
+    footer .inner{grid-template-columns:1fr;gap:40px}
     .hero{padding:32px 24px}
+    .hero-vertical{display:none}
+    .hero-center{margin:24px 0}
     .wrap{padding:0 24px}
     .lang-toggle{top:16px;right:16px}
+    h2{font-size:32px;margin-bottom:32px}
   }
 </style>
 </head>
@@ -238,24 +364,28 @@
   </div>
 
   <div class="hero-center">
-    <div class="partners ja">— Field Experience Programme · Vol.1 —</div>
-    <div class="partners en">— Field Experience Programme · Vol.1 —</div>
-    <h1>
-      <span class="ja">お茶農家を、肌で。</span>
-      <span class="en">Meet the tea growers,<br/>hands in the leaf.</span>
-      <span class="sub ja">お茶農家フィールド体験プログラム</span>
-      <span class="sub en">A Tea Farm Field Experience</span>
-    </h1>
-    <div class="hero-tagline ja">
-      大分のお茶農家を肌で感じて、<br/>自分たちにできることを、検討しませんか？
+    <div class="hero-vertical ja">大分のお茶農家を肌で感じて</div>
+    <div class="hero-vertical en">FIELD · LEAF · BOWL</div>
+    <div class="hero-content">
+      <div class="partners ja">Field Experience Programme &nbsp;·&nbsp; Vol.01</div>
+      <div class="partners en">Field Experience Programme &nbsp;·&nbsp; Vol.01</div>
+      <h1>
+        <span class="ja">お茶農家を、肌で。</span>
+        <span class="en">Meet the tea growers,<br/>hands in the leaf.</span>
+        <span class="sub ja">お茶農家フィールド体験プログラム</span>
+        <span class="sub en">A Tea Farm Field Experience</span>
+      </h1>
+      <div class="hero-tagline ja">
+        大分のお茶農家を肌で感じて、<br/>自分たちにできることを、検討しませんか？
+      </div>
+      <div class="hero-tagline en">
+        Feel the work of Ōita's tea growers — and consider, together,<br/>what each of us can do.
+      </div>
+      <a href="https://www.instagram.com/bungomatcha/" target="_blank" rel="noopener" class="ig-pill" aria-label="Instagram @bungomatcha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        @bungomatcha
+      </a>
     </div>
-    <div class="hero-tagline en">
-      Feel the work of Ōita's tea growers — and consider, together,<br/>what each of us can do.
-    </div>
-    <a href="https://www.instagram.com/bungomatcha/" target="_blank" rel="noopener" class="ig-pill" aria-label="Instagram @bungomatcha">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-      @bungomatcha
-    </a>
   </div>
 
   <div class="hero-bottom">
@@ -270,7 +400,10 @@
 </header>
 
 <!-- ABOUT -->
-<section>
+<section id="about">
+  <div class="leaf-deco" style="top:60px;right:-40px;width:200px;height:280px;transform:rotate(18deg)">
+    <svg viewBox="0 0 100 140" fill="currentColor"><path d="M50,10 C70,30 90,60 80,100 C75,120 60,135 50,135 C40,135 25,120 20,100 C10,60 30,30 50,10 Z M50,20 L50,130"/></svg>
+  </div>
   <div class="wrap">
     <p class="eyebrow">About the Programme</p>
     <h2>
@@ -281,15 +414,20 @@
     </h2>
 
     <div class="intro-grid">
-      <div class="ja">
-        <p>普段、何気なく飲んでいるお茶や、世界的ブームの抹茶。その裏側にある農家さんの想いや、地方が抱えるリアルな課題を知っていますか？</p>
-        <p>このプログラムでは、実際に大分・杵築の茶畑を訪れ、農作業を体験し、生産者の声を聞き、<em>「自分たちに何ができるか」</em>を一緒に考えます。</p>
-        <p>ただの体験ではなく、あなたの発信や行動が、地域の未来につながる一日です。</p>
+      <div>
+        <div class="ja">
+          <p class="lead">普段、何気なく飲んでいるお茶や、世界的ブームの抹茶。その裏側にある農家さんの想いや、地方が抱えるリアルな課題を知っていますか？</p>
+          <p>このプログラムでは、実際に大分・杵築の茶畑を訪れ、農作業を体験し、生産者の声を聞き、<em>「自分たちに何ができるか」</em>を一緒に考えます。</p>
+          <p>ただの体験ではなく、あなたの発信や行動が、地域の未来につながる一日です。</p>
+        </div>
+        <div class="en">
+          <p class="lead">Tea — and matcha, the global phenomenon — passes through our hands daily without much thought. But do we really know the growers behind it, or the real problems that rural Japan is facing?</p>
+          <p>On this programme, you'll visit the tea fields of Kitsuki in Ōita, work the harvest yourself, hear the producers in their own voices, and think together about <em>what each of us can do</em>.</p>
+          <p>Not just a day in a field — a day where what you say and do afterwards can shape the region's future.</p>
+        </div>
       </div>
-      <div class="en">
-        <p>Tea — and matcha, the global phenomenon — passes through our hands daily without much thought. But do we really know the growers behind it, or the real problems that rural Japan is facing?</p>
-        <p>On this programme, you'll visit the tea fields of Kitsuki in Ōita, work the harvest yourself, hear the producers in their own voices, and think together about <em>what each of us can do</em>.</p>
-        <p>Not just a day in a field — a day where what you say and do afterwards can shape the region's future.</p>
+      <div class="img-frame placeholder" data-label="hands · in the leaf">
+        <img src="img/hands.png" alt="" onerror="this.style.display='none'" />
       </div>
     </div>
   </div>
@@ -337,7 +475,10 @@
 </section>
 
 <!-- SCHEDULE -->
-<section>
+<section id="schedule">
+  <div class="leaf-deco" style="bottom:80px;left:-50px;width:180px;height:240px;transform:rotate(-22deg) scaleX(-1)">
+    <svg viewBox="0 0 100 140" fill="currentColor"><path d="M50,10 C70,30 90,60 80,100 C75,120 60,135 50,135 C40,135 25,120 20,100 C10,60 30,30 50,10 Z M50,20 L50,130"/></svg>
+  </div>
   <div class="wrap">
     <p class="eyebrow">Schedule</p>
     <h2>
@@ -431,7 +572,7 @@
 </section>
 
 <!-- GIFT -->
-<section>
+<section id="gift">
   <div class="wrap">
     <p class="eyebrow">A Gift</p>
     <h2>
@@ -440,7 +581,10 @@
     </h2>
 
     <div class="gift">
-      <div class="gift-icon">豊後抹茶<br/>20g</div>
+      <div class="gift-visual">
+        <img src="img/gift.png" alt="" onerror="this.style.display='none'" />
+        <div class="label">Bungo Matcha<strong>20g</strong></div>
+      </div>
       <div class="gift-text">
         <h3 class="ja">後日、収穫した茶葉でつくった<br/>「豊後抹茶 20g」をプレゼント。</h3>
         <h3 class="en">Bungo Matcha 20g — made from the leaves you helped harvest — sent to you afterwards.</h3>
@@ -453,6 +597,7 @@
 
 <!-- APPLICATION / SURVEY -->
 <section id="apply">
+  <div class="hanko" style="top:64px;right:8%" aria-hidden="true">申込</div>
   <div class="wrap">
     <p class="eyebrow">Application &amp; Survey</p>
     <h2>
@@ -618,7 +763,7 @@
       <p><a href="#apply" class="ja">お申し込みはこちら →</a><a href="#apply" class="en">Apply now →</a></p>
     </div>
   </div>
-  <div class="copy">© 2026 Bungo Matcha · Harvest Field Programme Vol.1</div>
+  <div class="copy">© 2026 Bungo Matcha · Harvest Field Programme · Vol.01</div>
 </footer>
 
 <script>

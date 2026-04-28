@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>きつき茶生産組合 × 豊後抹茶 × APU — お茶農家フィールド体験プログラム</title>
+<meta name="description" content="2026年5月10日(日)。大分・杵築の茶畑で農作業を体験し、生産者の声を聞く一日。Kitsuki Tea Growers × Bungo Matcha × APU." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EFE3;
+    --cream-dark:#EAE3D1;
+    --matcha:#3F5236;
+    --matcha-deep:#2A3724;
+    --matcha-light:#7E8E5E;
+    --sumi:#1F1D17;
+    --muted:#8A8270;
+    --line:rgba(31,29,23,.14);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--sumi);-webkit-font-smoothing:antialiased}
+  body{
+    font-family:"Shippori Mincho B1","Cormorant Garamond",serif;
+    font-weight:400;line-height:1.7;font-size:16px;
+  }
+  ::selection{background:var(--matcha);color:var(--cream)}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  /* Lang toggle */
+  .lang-toggle{
+    position:fixed;top:24px;right:24px;z-index:50;
+    display:flex;gap:0;border:1px solid var(--matcha);border-radius:999px;
+    background:rgba(244,239,227,.85);backdrop-filter:blur(8px);
+    font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;
+  }
+  .lang-toggle button{
+    background:none;border:none;cursor:pointer;padding:7px 16px;color:var(--matcha);
+    font-family:inherit;font-size:inherit;letter-spacing:inherit;border-radius:999px;
+  }
+  .lang-toggle button.active{background:var(--matcha);color:var(--cream)}
+
+  body[data-lang="ja"] .en{display:none}
+  body[data-lang="en"] .ja{display:none}
+  body[data-lang="en"]{font-family:"Cormorant Garamond","Shippori Mincho B1",serif}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  section{padding:96px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+
+  /* Hero */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;
+    padding:48px 32px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 80% 15%, rgba(126,142,94,.18), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(63,82,54,.12), transparent 55%),
+      var(--cream);
+  }
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--matcha)}
+  .hero-top .mark{font-weight:500}
+  .hero-center{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:980px}
+  .partners{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--matcha-light);letter-spacing:.18em;margin-bottom:24px}
+  .hero h1{
+    font-weight:500;margin:0;line-height:1.1;letter-spacing:-.005em;
+    font-size:clamp(34px,5.6vw,72px);color:var(--matcha-deep);
+  }
+  .hero h1 .sub{
+    display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;
+    color:var(--matcha);font-size:clamp(18px,2.2vw,28px);letter-spacing:.05em;margin-top:20px;line-height:1.4;
+  }
+  .hero-tagline{
+    margin-top:36px;font-size:clamp(17px,1.7vw,22px);color:var(--matcha);max-width:640px;line-height:1.7;
+  }
+  .hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--matcha)}
+  .hero-bottom .meta{display:flex;gap:48px;flex-wrap:wrap}
+  .hero-bottom .meta div span{display:block;color:var(--muted);font-size:11px;margin-bottom:4px;letter-spacing:.25em}
+  .hero-bottom .scroll{font-style:italic;text-transform:none;letter-spacing:.1em}
+  .ig-pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:10px 20px;
+    border:1px solid var(--matcha);border-radius:999px;text-decoration:none;color:var(--matcha);
+    font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.18em;
+    transition:all .25s ease;
+  }
+  .ig-pill:hover{background:var(--matcha);color:var(--cream)}
+  .ig-pill svg{width:16px;height:16px}
+
+  .ig-cta{
+    margin:32px 0 8px;padding:24px 28px;background:var(--cream-dark);border-left:2px solid var(--matcha);
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  .ig-cta .ig-text{font-size:15px;color:var(--sumi)}
+  .ig-cta .ig-text strong{color:var(--matcha-deep);font-weight:500}
+  .ig-cta a.ig-btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;
+    background:var(--matcha);color:var(--cream);text-decoration:none;border-radius:999px;
+    font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.25em;text-transform:uppercase;
+    transition:all .25s ease;flex-shrink:0;
+  }
+  a.ig-btn:hover{background:var(--matcha-deep);transform:translateY(-1px)}
+  a.ig-btn svg{width:16px;height:16px}
+
+  .eyebrow{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--matcha-light);margin:0 0 16px
+  }
+  h2{
+    font-weight:500;margin:0 0 32px;letter-spacing:-.005em;
+    font-size:clamp(28px,4vw,44px);color:var(--matcha-deep);line-height:1.2;
+  }
+  h2 .alt{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;color:var(--matcha-light);font-size:.55em;letter-spacing:.08em;margin-top:8px}
+
+  .intro-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+  .intro-grid p{margin:0 0 18px;font-size:17px;color:var(--sumi)}
+  .intro-grid p:last-child{margin-bottom:0}
+  .intro-grid em{color:var(--matcha);font-style:italic}
+
+  .detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+  .detail{background:var(--cream);padding:32px 28px}
+  .detail .label{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--matcha-light);margin-bottom:12px}
+  .detail .value{font-size:18px;color:var(--matcha-deep);line-height:1.4}
+  .detail .value small{display:block;color:var(--muted);font-size:13px;margin-top:6px;font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.05em}
+
+  .notes{margin-top:32px;padding:24px 28px;background:var(--cream-dark);border-left:2px solid var(--matcha);font-size:14px;line-height:1.8;color:var(--sumi)}
+  .notes p{margin:0 0 6px}
+  .notes p:last-child{margin-bottom:0}
+
+  /* Schedule */
+  .schedule{margin-top:24px}
+  .row{display:grid;grid-template-columns:160px 1fr;gap:32px;padding:22px 0;border-top:1px solid var(--line)}
+  .row:last-child{border-bottom:1px solid var(--line)}
+  .row .time{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--matcha);letter-spacing:.05em}
+  .row .item h3{margin:0 0 6px;font-size:18px;font-weight:500;color:var(--matcha-deep)}
+  .row .item p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+
+  /* Voices */
+  .voices{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:24px}
+  .voice{padding:32px;background:var(--cream-dark);border-radius:2px;position:relative}
+  .voice::before{
+    content:"\201C";position:absolute;top:8px;left:18px;font-family:"Cormorant Garamond",serif;
+    font-size:64px;color:var(--matcha-light);line-height:1;opacity:.5;
+  }
+  .voice p{margin:0 0 16px;font-size:16px;line-height:1.8;color:var(--sumi);font-style:italic}
+  .voice .who{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;letter-spacing:.15em;color:var(--matcha)}
+
+  /* Gift */
+  .gift{display:flex;align-items:center;gap:48px;margin-top:24px;padding:40px;background:var(--cream-dark);border-radius:2px}
+  .gift-icon{
+    flex-shrink:0;width:140px;height:140px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#9DAC7A,#3F5236);
+    display:flex;align-items:center;justify-content:center;color:var(--cream);
+    font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.15em;font-size:14px;text-align:center;line-height:1.4;
+    box-shadow:inset -8px -8px 16px rgba(0,0,0,.18),0 4px 24px rgba(63,82,54,.18);
+  }
+  .gift-text h3{margin:0 0 8px;font-size:22px;font-weight:500;color:var(--matcha-deep)}
+  .gift-text p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+
+  /* Form */
+  .form-intro{max-width:680px;margin-bottom:48px}
+  form{display:grid;gap:28px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  label{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--matcha);
+  }
+  label .req{color:#9C5A3F;margin-left:4px;font-style:normal}
+  input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+    width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+    padding:10px 0;font-family:inherit;font-size:16px;color:var(--sumi);transition:border-color .25s ease;
+  }
+  textarea{min-height:96px;resize:vertical;line-height:1.6}
+  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--matcha)}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--matcha) 50%),linear-gradient(135deg,var(--matcha) 50%,transparent 50%);background-position:calc(100% - 14px) 18px,calc(100% - 8px) 18px;background-size:6px 6px;background-repeat:no-repeat;padding-right:28px}
+
+  .options{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .options label{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);
+    border-radius:999px;cursor:pointer;font-family:"Shippori Mincho B1",serif;font-style:normal;
+    font-size:14px;letter-spacing:0;text-transform:none;color:var(--sumi);transition:all .2s ease;
+  }
+  body[data-lang="en"] .options label{font-family:"Cormorant Garamond",serif}
+  .options input{position:absolute;opacity:0;pointer-events:none}
+  .options label:has(input:checked){background:var(--matcha);color:var(--cream);border-color:var(--matcha)}
+  .options label:hover{border-color:var(--matcha)}
+
+  .submit{
+    margin-top:16px;justify-self:start;
+    background:var(--matcha);color:var(--cream);border:none;
+    padding:18px 44px;font-family:"Cormorant Garamond",serif;font-size:14px;letter-spacing:.3em;
+    text-transform:uppercase;cursor:pointer;border-radius:999px;transition:all .25s ease;
+  }
+  .submit:hover{background:var(--matcha-deep);transform:translateY(-1px)}
+
+  .helper{font-size:13px;color:var(--muted);font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.05em;margin-top:4px}
+
+  /* Footer */
+  footer{padding:64px 32px 48px;background:var(--matcha-deep);color:var(--cream)}
+  footer .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px}
+  footer h4{margin:0 0 16px;font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.25em;text-transform:uppercase;font-size:12px;opacity:.7;font-weight:400}
+  footer p{margin:0 0 8px;font-size:14px;opacity:.9;line-height:1.7}
+  footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(244,239,227,.3);padding-bottom:1px}
+  footer a:hover{border-bottom-color:var(--cream)}
+  footer .copy{margin-top:48px;padding-top:24px;border-top:1px solid rgba(244,239,227,.18);text-align:center;font-size:12px;opacity:.5;letter-spacing:.1em;font-family:"Cormorant Garamond",serif;font-style:italic}
+
+  /* Responsive */
+  @media (max-width:860px){
+    section{padding:64px 0}
+    .intro-grid{grid-template-columns:1fr;gap:24px}
+    .detail-grid{grid-template-columns:repeat(2,1fr)}
+    .field-row{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:6px}
+    .row .time{font-size:16px}
+    .voices{grid-template-columns:1fr;gap:24px}
+    .gift{flex-direction:column;gap:24px;text-align:center;padding:32px 24px}
+    footer .inner{grid-template-columns:1fr;gap:32px}
+    .hero{padding:32px 24px}
+    .wrap{padding:0 24px}
+    .lang-toggle{top:16px;right:16px}
+  }
+</style>
+</head>
+<body data-lang="ja">
+
+<div class="lang-toggle" role="tablist" aria-label="Language">
+  <button type="button" data-lang="ja" class="active">日本語</button>
+  <button type="button" data-lang="en">EN</button>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-top">
+    <div class="mark">きつき茶生産組合 &nbsp;×&nbsp; 豊後抹茶 &nbsp;×&nbsp; APU</div>
+    <div class="ja">大分・杵築 ／ 二〇二六</div>
+    <div class="en">KITSUKI · ŌITA / 2026</div>
+  </div>
+
+  <div class="hero-center">
+    <div class="partners ja">— Field Experience Programme · Vol.1 —</div>
+    <div class="partners en">— Field Experience Programme · Vol.1 —</div>
+    <h1>
+      <span class="ja">お茶農家を、肌で。</span>
+      <span class="en">Meet the tea growers,<br/>hands in the leaf.</span>
+      <span class="sub ja">お茶農家フィールド体験プログラム</span>
+      <span class="sub en">A Tea Farm Field Experience</span>
+    </h1>
+    <div class="hero-tagline ja">
+      大分のお茶農家を肌で感じて、<br/>自分たちにできることを、検討しませんか？
+    </div>
+    <div class="hero-tagline en">
+      Feel the work of Ōita's tea growers — and consider, together,<br/>what each of us can do.
+    </div>
+    <a href="https://www.instagram.com/bungomatcha/" target="_blank" rel="noopener" class="ig-pill" aria-label="Instagram @bungomatcha">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      @bungomatcha
+    </a>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="meta">
+      <div><span>Date</span>2026.05.10 (Sun)</div>
+      <div><span>Time</span>09:30 — 16:00</div>
+      <div><span>Place</span>Kitsuki, Ōita</div>
+    </div>
+    <div class="scroll ja">↓ お申し込みは下へ</div>
+    <div class="scroll en">↓ Apply below</div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">About the Programme</p>
+    <h2>
+      <span class="ja">畑から、茶碗のなかへ。</span>
+      <span class="en">From the field, to the bowl.</span>
+      <span class="alt ja">— ただの体験では、ありません —</span>
+      <span class="alt en">— Not just an experience —</span>
+    </h2>
+
+    <div class="intro-grid">
+      <div class="ja">
+        <p>普段、何気なく飲んでいるお茶や、世界的ブームの抹茶。その裏側にある農家さんの想いや、地方が抱えるリアルな課題を知っていますか？</p>
+        <p>このプログラムでは、実際に大分・杵築の茶畑を訪れ、農作業を体験し、生産者の声を聞き、<em>「自分たちに何ができるか」</em>を一緒に考えます。</p>
+        <p>ただの体験ではなく、あなたの発信や行動が、地域の未来につながる一日です。</p>
+      </div>
+      <div class="en">
+        <p>Tea — and matcha, the global phenomenon — passes through our hands daily without much thought. But do we really know the growers behind it, or the real problems that rural Japan is facing?</p>
+        <p>On this programme, you'll visit the tea fields of Kitsuki in Ōita, work the harvest yourself, hear the producers in their own voices, and think together about <em>what each of us can do</em>.</p>
+        <p>Not just a day in a field — a day where what you say and do afterwards can shape the region's future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Details</p>
+    <h2>
+      <span class="ja">開催概要</span>
+      <span class="en">Programme Information</span>
+    </h2>
+
+    <div class="detail-grid">
+      <div class="detail">
+        <div class="label">Date &amp; Time</div>
+        <div class="value ja">2026年5月10日（日）<br/>AM 9:30 〜<small>日帰り</small></div>
+        <div class="value en">Sunday<br/>10 May 2026<small>09:30 — 16:00 · day trip</small></div>
+      </div>
+      <div class="detail">
+        <div class="label">Meeting Point</div>
+        <div class="value ja">マルショク関の江店<br/><small>別府市内竈北新田 25-1</small></div>
+        <div class="value en">Marushoku Sekinoe<br/><small>25-1 Uchikamado-Kita-Shinden, Beppu</small></div>
+      </div>
+      <div class="detail">
+        <div class="label">Location</div>
+        <div class="value ja">杵築市の茶畑<br/><small>貸切バスで移動</small></div>
+        <div class="value en">Kitsuki tea fields<br/><small>chartered coach from Beppu</small></div>
+      </div>
+      <div class="detail">
+        <div class="label">Bring</div>
+        <div class="value ja">動きやすい服装<br/>タオル・飲み物・帽子<small>日差し対策をお忘れなく</small></div>
+        <div class="value en">Comfortable clothes<br/>towel · drink · hat<small>for sun protection</small></div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <p class="ja">※ 雨天の場合、農作業体験はできませんが、茶畑および加工現場見学、お茶とスイーツ体験は実施します。</p>
+      <p class="ja">※ 作業に必要な物資、ランチ等は主催者から提供いたします。</p>
+      <p class="en">· In case of rain, the farm work segment will be cancelled, but the tea field tour, processing facility visit, and tea &amp; sweets session will still go ahead.</p>
+      <p class="en">· All tools and lunch are provided by the host.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Schedule</p>
+    <h2>
+      <span class="ja">一日のながれ</span>
+      <span class="en">A Day's Flow</span>
+    </h2>
+
+    <div class="schedule">
+      <div class="row">
+        <div class="time">09:30</div>
+        <div class="item">
+          <h3 class="ja">マルショク関の江店 集合 ・ バスで杵築市へ</h3>
+          <h3 class="en">Gather at Marushoku Sekinoe · coach to Kitsuki</h3>
+          <p class="ja">別府市内のマルショク関の江店に集合。専用バスで杵築の茶畑へ向かいます。</p>
+          <p class="en">Meet at Marushoku Sekinoe in Beppu and travel together to the Kitsuki tea fields.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">10:30 — 12:00</div>
+        <div class="item">
+          <h3 class="ja">お茶畑到着 ・ 農作業体験</h3>
+          <h3 class="en">Arrive at the tea field · farm work</h3>
+          <p class="ja">生産者の指導のもと、実際に農作業を体験。茶葉に触れ、畑のリズムを感じます。</p>
+          <p class="en">Hands-on farm work under the growers' guidance — touch the leaf, learn the rhythm of the field.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">12:00 — 13:00</div>
+        <div class="item">
+          <h3 class="ja">ランチタイム</h3>
+          <h3 class="en">Lunch</h3>
+          <p class="ja">地元食材を使ったお弁当を、茶畑の景色とともに。</p>
+          <p class="en">A locally-sourced lunch, taken among the fields.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">13:00 — 14:30</div>
+        <div class="item">
+          <h3 class="ja">加工現場見学</h3>
+          <h3 class="en">Processing facility tour</h3>
+          <p class="ja">摘んだ茶葉が、どのように荒茶・抹茶になるのか。生産者の手元を間近に見ます。</p>
+          <p class="en">Follow the leaf from picking to finished tea, with the producers walking you through every step.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">14:30 — 15:30</div>
+        <div class="item">
+          <h3 class="ja">お茶とスイーツ体験 ・ 懇親会 / Q&amp;A</h3>
+          <h3 class="en">Tea &amp; sweets · social hour and Q&amp;A</h3>
+          <p class="ja">出来たてのお茶と地元のスイーツを楽しみながら、生産者と語らう時間。</p>
+          <p class="en">Fresh-made tea, local sweets, and time to talk openly with the growers.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">15:30 — 16:00</div>
+        <div class="item">
+          <h3 class="ja">バスで別府市へ ・ マルショク関の江店 解散</h3>
+          <h3 class="en">Coach back to Beppu · disperse at Marushoku Sekinoe</h3>
+          <p class="ja">朝の集合場所にて解散。一日の余韻とともに。</p>
+          <p class="en">Return to the morning meeting point and farewell.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Voices</p>
+    <h2>
+      <span class="ja">参加された方の声</span>
+      <span class="en">From past participants</span>
+    </h2>
+
+    <div class="voices">
+      <div class="voice">
+        <p class="ja">普段なかなか自分の時間を持てませんが、ここではゆったりとした時間を過ごせました。地元食材を使った食事も美味しく、心も体も満たされました。</p>
+        <p class="en">It's hard to find time for myself in everyday life, but here I could really slow down. The local food was delicious, and I left feeling fulfilled — body and mind.</p>
+        <div class="who ja">— 40代 男性</div>
+        <div class="who en">— Male, 40s</div>
+      </div>
+      <div class="voice">
+        <p class="ja">森の中を散策したり、瞑想したりする中で、改めて自然の力強さや美しさを感じました。日常に戻ってからも、この体験を思い出して穏やかな気持ちで過ごせています。</p>
+        <p class="en">Walking through the forest and taking quiet moments to reflect, I felt the strength and beauty of nature anew. Even back in daily life, the memory of this day keeps me calm.</p>
+        <div class="who ja">— 20代 女性</div>
+        <div class="who en">— Female, 20s</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">A Gift</p>
+    <h2>
+      <span class="ja">参加者全員に、豊後抹茶を。</span>
+      <span class="en">A gift for every participant.</span>
+    </h2>
+
+    <div class="gift">
+      <div class="gift-icon">豊後抹茶<br/>20g</div>
+      <div class="gift-text">
+        <h3 class="ja">後日、収穫した茶葉でつくった<br/>「豊後抹茶 20g」をプレゼント。</h3>
+        <h3 class="en">Bungo Matcha 20g — made from the leaves you helped harvest — sent to you afterwards.</h3>
+        <p class="ja">畑で過ごした一日が、あなたの茶碗のなかに、もう一度ひらきます。</p>
+        <p class="en">The day you spent in the field, opening once again — this time, in your bowl at home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATION / SURVEY -->
+<section id="apply">
+  <div class="wrap">
+    <p class="eyebrow">Application &amp; Survey</p>
+    <h2>
+      <span class="ja">お申し込み・アンケート</span>
+      <span class="en">Apply &amp; Tell Us About You</span>
+    </h2>
+
+    <div class="form-intro">
+      <p class="ja">下記フォームよりお申し込みください。送信ボタンを押すと、メールアプリが起動し、ご担当の町田までメールが送信されます。<br/><span class="helper">所要時間：約3分</span></p>
+      <p class="en">Please complete the form below. On submit, your email app will open with the message ready to send to Mr. Machida.<br/><span class="helper">Estimated time · 3 minutes</span></p>
+    </div>
+
+    <div class="ig-cta">
+      <div class="ig-text ja">
+        <strong>Instagram からのお申し込みも受け付けています。</strong><br/>
+        DM にて「フィールド体験プログラム参加希望」とお送りください。
+      </div>
+      <div class="ig-text en">
+        <strong>You can also apply via Instagram.</strong><br/>
+        DM us with &ldquo;Field Programme application&rdquo; and we'll be in touch.
+      </div>
+      <a class="ig-btn" href="https://www.instagram.com/bungomatcha/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        @bungomatcha
+      </a>
+    </div>
+
+    <form id="applyForm" onsubmit="return handleSubmit(event)">
+
+      <div class="field-row">
+        <div class="field">
+          <label for="name_ja"><span class="ja">お名前（漢字）</span><span class="en">Full name</span><span class="req">*</span></label>
+          <input type="text" id="name_ja" name="name_ja" required />
+        </div>
+        <div class="field">
+          <label for="name_en"><span class="ja">お名前（ローマ字）</span><span class="en">Name in roman letters</span></label>
+          <input type="text" id="name_en" name="name_en" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="email"><span class="ja">メールアドレス</span><span class="en">Email</span><span class="req">*</span></label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="field">
+          <label for="phone"><span class="ja">電話番号</span><span class="en">Phone</span></label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span class="ja">ご所属</span><span class="en">Affiliation</span><span class="req">*</span></label>
+        <div class="options">
+          <label><input type="radio" name="affiliation" value="apu_student" required /><span class="ja">APU 学生</span><span class="en">APU student</span></label>
+          <label><input type="radio" name="affiliation" value="apu_faculty" /><span class="ja">APU 教職員</span><span class="en">APU faculty / staff</span></label>
+          <label><input type="radio" name="affiliation" value="exchange" /><span class="ja">交換留学生</span><span class="en">Exchange student</span></label>
+          <label><input type="radio" name="affiliation" value="public" /><span class="ja">一般</span><span class="en">General public</span></label>
+          <label><input type="radio" name="affiliation" value="press" /><span class="ja">メディア・取材</span><span class="en">Press / media</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="program"><span class="ja">学部・専攻 ／ 職業</span><span class="en">Programme / Occupation</span></label>
+          <input type="text" id="program" name="program" />
+        </div>
+        <div class="field">
+          <label for="nationality"><span class="ja">国籍 ／ 言語</span><span class="en">Nationality / Language</span></label>
+          <input type="text" id="nationality" name="nationality" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span class="ja">抹茶との関わり</span><span class="en">Your experience with matcha</span></label>
+        <div class="options">
+          <label><input type="radio" name="experience" value="beginner" /><span class="ja">初めて</span><span class="en">First time</span></label>
+          <label><input type="radio" name="experience" value="casual" /><span class="ja">時々飲む</span><span class="en">Occasional drinker</span></label>
+          <label><input type="radio" name="experience" value="enthusiast" /><span class="ja">よく飲む</span><span class="en">Enthusiast</span></label>
+          <label><input type="radio" name="experience" value="practitioner" /><span class="ja">茶道経験あり</span><span class="en">Practise tea ceremony</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span class="ja">参加動機（複数選択可）</span><span class="en">Why are you applying? (select all that apply)</span></label>
+        <div class="options">
+          <label><input type="checkbox" name="motivation" value="matcha" /><span class="ja">抹茶を深く知りたい</span><span class="en">Learn matcha deeply</span></label>
+          <label><input type="checkbox" name="motivation" value="rural" /><span class="ja">地方の課題に関心がある</span><span class="en">Rural issues</span></label>
+          <label><input type="checkbox" name="motivation" value="agriculture" /><span class="ja">農業・産地体験</span><span class="en">Agriculture / origin</span></label>
+          <label><input type="checkbox" name="motivation" value="craft" /><span class="ja">ものづくり・工芸</span><span class="en">Craft &amp; making</span></label>
+          <label><input type="checkbox" name="motivation" value="research" /><span class="ja">研究・課題</span><span class="en">Research / coursework</span></label>
+          <label><input type="checkbox" name="motivation" value="community" /><span class="ja">人との出会い</span><span class="en">Meet people</span></label>
+          <label><input type="checkbox" name="motivation" value="share" /><span class="ja">体験を発信したい</span><span class="en">Share / publish</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="dietary"><span class="ja">食事制限・アレルギー</span><span class="en">Dietary restrictions / allergies</span></label>
+          <input type="text" id="dietary" name="dietary" placeholder="例：ベジタリアン、そばアレルギー / e.g. vegetarian" />
+        </div>
+        <div class="field">
+          <label for="transport"><span class="ja">移動手段のご希望</span><span class="en">Transport preference</span></label>
+          <select id="transport" name="transport">
+            <option value="bus" data-ja="貸切バスを利用">Take the chartered bus</option>
+            <option value="own" data-ja="自家用車で現地集合">Drive myself to site</option>
+            <option value="undecided" data-ja="未定">Undecided</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span class="ja">写真・映像の利用について</span><span class="en">Photo &amp; video consent</span></label>
+        <div class="options">
+          <label><input type="radio" name="media_consent" value="yes" /><span class="ja">広報利用に同意します</span><span class="en">I consent to use in publicity</span></label>
+          <label><input type="radio" name="media_consent" value="limited" /><span class="ja">SNSのみ可</span><span class="en">Social media only</span></label>
+          <label><input type="radio" name="media_consent" value="no" /><span class="ja">不可</span><span class="en">Do not use my image</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hear"><span class="ja">本企画をどこで知りましたか</span><span class="en">How did you hear about us?</span></label>
+        <input type="text" id="hear" name="hear" placeholder="Instagram / 友人 / APU掲示板 / ポスター など" />
+      </div>
+
+      <div class="field">
+        <label for="message"><span class="ja">ご質問・ご要望（任意）</span><span class="en">Questions or requests (optional)</span></label>
+        <textarea id="message" name="message" placeholder=""></textarea>
+      </div>
+
+      <button type="submit" class="submit">
+        <span class="ja">申し込む</span>
+        <span class="en">Submit Application</span>
+      </button>
+      <div class="helper">
+        <span class="ja">送信後、ご担当の町田より1週間以内にご返信いたします。</span>
+        <span class="en">Mr. Machida will reply within one week of submission.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="inner">
+    <div>
+      <h4>Host · 主催</h4>
+      <p class="ja"><strong>おおいた活性研究会</strong></p>
+      <p class="en"><strong>Ōita Kassei Kenkyū-kai</strong></p>
+      <p class="ja">きつき茶生産組合 × 豊後抹茶 × APU</p>
+      <p class="en">Kitsuki Tea Growers × Bungo Matcha × APU</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="mailto:t_machida@bungomatcha.com">t_machida@bungomatcha.com</a></p>
+      <p class="ja">担当：町田</p>
+      <p class="en">Mr. Machida</p>
+      <p><a href="https://www.subarashiisaito.co.jp" target="_blank" rel="noopener">www.subarashiisaito.co.jp</a></p>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <p><a href="https://www.instagram.com/bungomatcha/" target="_blank" rel="noopener">@bungomatcha</a></p>
+      <p><a href="#apply" class="ja">お申し込みはこちら →</a><a href="#apply" class="en">Apply now →</a></p>
+    </div>
+  </div>
+  <div class="copy">© 2026 Bungo Matcha · Harvest Field Programme Vol.1</div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.lang-toggle button');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const lang = b.dataset.lang;
+    document.body.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    buttons.forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('select option[data-ja]').forEach(opt => {
+      if (!opt.getAttribute('data-en')) opt.setAttribute('data-en', opt.textContent);
+      opt.textContent = lang === 'ja' ? opt.getAttribute('data-ja') : opt.getAttribute('data-en');
+    });
+  }));
+
+  function val(name){
+    const el = document.querySelector(`[name="${name}"]`);
+    if (!el) return '';
+    if (el.type === 'radio'){
+      const r = document.querySelector(`[name="${name}"]:checked`);
+      return r ? r.value : '';
+    }
+    return el.value || '';
+  }
+  function vals(name){
+    return [...document.querySelectorAll(`[name="${name}"]:checked`)].map(x=>x.value).join(', ');
+  }
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const lines = [
+      `お名前: ${val('name_ja')} (${val('name_en')})`,
+      `Email: ${val('email')}`,
+      `Phone: ${val('phone')}`,
+      `所属 / Affiliation: ${val('affiliation')}`,
+      `所属詳細 / Programme: ${val('program')}`,
+      `国籍 / Nationality: ${val('nationality')}`,
+      `抹茶経験 / Experience: ${val('experience')}`,
+      `参加動機 / Motivation: ${vals('motivation')}`,
+      `食事制限 / Dietary: ${val('dietary')}`,
+      `移動 / Transport: ${val('transport')}`,
+      `写真利用 / Media consent: ${val('media_consent')}`,
+      `知ったきっかけ / How heard: ${val('hear')}`,
+      ``,
+      `ご質問・ご要望 / Message:`,
+      val('message') || '(なし / none)'
+    ];
+    const subject = encodeURIComponent('【お申し込み】お茶農家フィールド体験プログラム Vol.1');
+    const body = encodeURIComponent(lines.join('\n'));
+    window.location.href = `mailto:t_machida@bungomatcha.com?subject=${subject}&body=${body}`;
+    return false;
+  }
+</script>
+</body>
+</html>
